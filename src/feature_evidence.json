@@ -1,0 +1,43 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-the-child-principal-pairing-code-display-from-the-child-home-screen-by-deleting-the-your-pairing-code-card-and-any-related-helper-logic-that-computes-identity-getprincipal-tostring-in-frontend-src-pages-childhome-tsx",
+      "featureTitle": "Remove the child principal/pairing-code display from the Child Home screen by deleting the “Your Pairing Code” card and any related helper logic that computes `identity.getPrincipal().toString()` in `frontend/src/pages/ChildHome.tsx`.",
+      "files": [
+        "frontend/src/pages/ChildHome.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-pairing-code-display-to-the-parent-dashboard-after-sign-in-by-showing-the-currently-authenticated-user-s-principal-identity-getprincipal-tostring-in-the-children-tab-of-frontend-src-pages-parentdashboard-tsx-styled-consistently-with-existing-cards-and-include-a-clear-label-indicating-it-is-the-pairing-code-to-share",
+      "featureTitle": "Add a pairing-code display to the Parent Dashboard (after sign-in) by showing the currently authenticated user’s principal (`identity.getPrincipal().toString()`) in the Children tab of `frontend/src/pages/ParentDashboard.tsx`, styled consistently with existing cards, and include a clear label indicating it is the pairing code to share.",
+      "files": [
+        "frontend/src/pages/ParentDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

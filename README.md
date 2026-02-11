@@ -1,2 +1,3 @@
-# kids-phonics-learning-app-with-gated-lessons-quizzes-parent-alerts-and-game-rewa
-Exported from Caffeine project: Learning with Lucy
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

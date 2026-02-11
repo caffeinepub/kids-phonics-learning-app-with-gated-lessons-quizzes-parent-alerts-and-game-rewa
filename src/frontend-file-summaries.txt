@@ -1,0 +1,15 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, authentication flow, profile setup modal, and routing to parent/child dashboards based on user role.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profiles, lessons, quizzes, progress tracking, pairing, and a new hook for fetching all paired children's progress summaries in one call.",
+  "frontend/src/pages/LoginScreen.tsx": "Landing page with Internet Identity login button and kid-friendly branding with mascot and playful design.",
+  "frontend/src/components/auth/ProfileSetupModal.tsx": "First-time user profile creation modal allowing users to choose between parent or child role and enter their name.",
+  "frontend/src/pages/ParentDashboard.tsx": "Parent dashboard with tabs for managing paired children, viewing quiz alerts, and monitoring all paired children's progress; now displays the parent's pairing code in the Children tab for sharing with children.",
+  "frontend/src/pages/ChildHome.tsx": "Child home screen displaying total points, completed lessons count, and lesson list with lock/unlock states based on progression; pairing code display removed.",
+  "frontend/src/pages/LessonPlayer.tsx": "Interactive lesson player that guides children through 4 ordered sections with progress tracking, point rewards, and quiz access after completion.",
+  "frontend/src/pages/QuizPage.tsx": "Quiz interface with multiple-choice questions, score calculation, pass/fail logic (70% threshold), badge awarding, and repeat lesson option on failure.",
+  "frontend/src/pages/Rewards.tsx": "Rewards screen displaying total points and earned badges with playful visual design and badge icons.",
+  "frontend/src/pages/AdminSeed.tsx": "Admin-only page for seeding sample phonics lesson data with 4 sections and a quiz for testing purposes.",
+  "frontend/src/lib/rewards.ts": "Reward system logic defining point values, badge definitions, and badge eligibility checking based on quiz completion milestones.",
+  "frontend/src/index.css": "Global styles with warm orange/yellow/green OKLCH color palette for a playful \"storybook classroom\" theme, avoiding blue/purple dominance.",
+  "frontend/tailwind.config.js": "Tailwind configuration with kid-friendly font families (Comic Neue, Quicksand, Nunito) and extended theme tokens matching the warm color palette."
+}

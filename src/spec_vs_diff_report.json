@@ -1,0 +1,25 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T15:19:16.235Z",
+  "summary": "ChildHome.tsx appears to have removed the pairing-code/principal display logic, and ParentDashboard.tsx adds a helper to derive the signed-in identity principal as a “pairing code”, but the truncated diff does not provide enough UI evidence to confirm the pairing code is actually rendered in the Children tab with the required copyable/wrapping styling.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Show the currently authenticated user’s principal (identity.getPrincipal().toString()) in the Children tab of frontend/src/pages/ParentDashboard.tsx, styled consistently with existing cards, with a clear label indicating it is the pairing code to share; principal text should be selectable/copyable (monospace, wrapping) and not overflow.",
+      "reason": "The diff shows a new getPairingCode() helper, but the rendered JSX for the Children tab/card and any monospace/wrapping/selectable styling is not visible in the provided truncated excerpt, so the acceptance criteria cannot be verified from the diff summary alone.",
+      "evidence": [
+        "frontend/src/pages/ParentDashboard.tsx (truncated) — shows getPairingCode() but not the UI placement/styling",
+        "frontend-file-summaries.txt — claims pairing code is displayed, but does not show implementation details"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.62,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/pages/ChildHome.tsx",
+    "frontend/src/pages/ParentDashboard.tsx",
+    "project_state.json"
+  ]
+}

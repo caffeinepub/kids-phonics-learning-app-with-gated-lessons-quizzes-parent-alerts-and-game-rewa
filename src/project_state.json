@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Phonics learning app with parent/child roles using Internet Identity, pairing workflow, gated lessons/quizzes, rewards, dashboards, and updated UX requests (explicit role sign-in choice, pairing code display change) under the name \"Learning with Lucy\".",
+  "architectural_notes": [
+    "App uses Internet Identity principals for identity; pairing is based on the child principal/pairing code, with requested UX changes on where it is displayed.",
+    "Role selection requested to occur before Internet Identity login via explicit Parent/Kid choice."
+  ],
+  "known_issues": [
+    "Deployment domain validation failed: domain \"kids-phonics-learning-app-with-gated-lessons,-quiz\" contains invalid characters/length; must be 5–50 chars and only letters, numbers, hyphens."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-remove-the-child-principal-pairing-code-display-from-the-child-home-screen-by-deleting-the-your-pairing-code-card-and-any-related-helper-logic-that-computes-identity-getprincipal-tostring-in-frontend-src-pages-childhome-tsx",
+      "title": "Remove the child principal/pairing-code display from the Child Home screen by deleting the “Your Pairing Code” card and any related helper logic that computes `identity.getPrincipal().toString()` in `frontend/src/pages/ChildHome.tsx`.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-pairing-code-display-to-the-parent-dashboard-after-sign-in-by-showing-the-currently-authenticated-user-s-principal-identity-getprincipal-tostring-in-the-children-tab-of-frontend-src-pages-parentdashboard-tsx-styled-consistently-with-existing-cards-and-include-a-clear-label-indicating-it-is-the-pairing-code-to-share",
+      "title": "Add a pairing-code display to the Parent Dashboard (after sign-in) by showing the currently authenticated user’s principal (`identity.getPrincipal().toString()`) in the Children tab of `frontend/src/pages/ParentDashboard.tsx`, styled consistently with existing cards, and include a clear label indicating it is the pairing code to share.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add simple child avatars and theme the app as \"Learning with Lucy\" where Lucy is the teacher character.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add an explicit pre-login choice: “Sign in as Parent” / “Sign in as Child” before Internet Identity authentication.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Move the child pairing code/principal display to the parent page after sign-in and remove it from the child screen.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Learning with Lucy",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

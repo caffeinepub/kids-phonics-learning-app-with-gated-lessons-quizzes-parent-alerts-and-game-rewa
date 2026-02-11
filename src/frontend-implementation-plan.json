@@ -1,0 +1,38 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Move pairing code display from Child Home to Parent Dashboard",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Remove pairing-code (principal) card and related helper logic from Child Home.",
+      "acceptanceCriteria": [
+        "When logged in as a child, the Child Home page no longer shows a “Your Pairing Code” (or equivalent) card or the principal string anywhere on the page.",
+        "Child Home page still renders and functions normally (points, lessons list, rewards navigation, logout, etc.)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ChildHome.tsx",
+          "operation": "modify",
+          "description": "Delete the “Your Pairing Code” Card section and remove the helper logic that computes identity.getPrincipal().toString() (e.g., remove generatePairingCode and any unused identity usage/imports afterwards). Ensure the rest of the Child Home UI continues to work unchanged and no principal string is rendered anywhere."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Display the signed-in parent's principal as a pairing code in the Parent Dashboard Children tab using existing card styling.",
+      "acceptanceCriteria": [
+        "When logged in as a parent, the Parent Dashboard Children tab shows a card/section containing the principal text for the currently signed-in identity.",
+        "The principal text is selectable/copyable (e.g., displayed in a monospace, wrapping container) and does not overflow the layout.",
+        "No backend canister method changes are required for this display (it is derived from the existing `identity` object already used in `ParentDashboard.tsx`)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ParentDashboard.tsx",
+          "operation": "modify",
+          "description": "In the Children tab, add a new Card styled consistently with existing cards that shows a clearly labeled “Pairing Code” (the current identity.getPrincipal().toString()). Use existing shadcn-ui Card building blocks (Card/CardHeader/CardContent, etc.) to match styling; verify the component's usage instructions before implementing. Render the principal in a monospace, wrapping, selectable container (e.g., break-all/whitespace wrapping + user-select enabled) and guard against missing identity (e.g., show an English fallback like “Not available” if identity is not present)."
+        }
+      ]
+    }
+  ]
+}

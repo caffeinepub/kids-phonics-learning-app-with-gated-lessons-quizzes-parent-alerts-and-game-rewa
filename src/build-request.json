@@ -1,0 +1,65 @@
+{
+  "kind": "build_request",
+  "title": "Move pairing code display from Child Home to Parent Dashboard",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Remove the child principal/pairing-code display from the Child Home screen by deleting the “Your Pairing Code” card and any related helper logic that computes `identity.getPrincipal().toString()` in `frontend/src/pages/ChildHome.tsx`.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-21"
+        ],
+        "quotes": [
+          "Can we put the pairing code on the parents page after sign in and remove from the childs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When logged in as a child, the Child Home page no longer shows a “Your Pairing Code” (or equivalent) card or the principal string anywhere on the page.",
+        "Child Home page still renders and functions normally (points, lessons list, rewards navigation, logout, etc.)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add a pairing-code display to the Parent Dashboard (after sign-in) by showing the currently authenticated user’s principal (`identity.getPrincipal().toString()`) in the Children tab of `frontend/src/pages/ParentDashboard.tsx`, styled consistently with existing cards, and include a clear label indicating it is the pairing code to share.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-21"
+        ],
+        "quotes": [
+          "Can we put the pairing code on the parents page after sign in and remove from the childs"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When logged in as a parent, the Parent Dashboard Children tab shows a card/section containing the principal text for the currently signed-in identity.",
+        "The principal text is selectable/copyable (e.g., displayed in a monospace, wrapping container) and does not overflow the layout.",
+        "No backend canister method changes are required for this display (it is derived from the existing `identity` object already used in `ParentDashboard.tsx`)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend user-facing text must be in English.",
+    "Do not edit files under frontend/src/components/ui or any other immutable paths listed in SYSTEM_CONTEXT."
+  ],
+  "nonGoals": [
+    "Changing the underlying parent-child pairing mechanism or backend pairing rules.",
+    "Adding a new non-principal pairing-code system (e.g., short codes) or QR-code pairing.",
+    "Changing Internet Identity authentication flow beyond what is required to move the pairing-code display."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
